@@ -3,7 +3,6 @@ package com.ergoproxy.platform.service.video;
 import com.ergoproxy.platform.common.configuration.properties.ReanimeProperties;
 import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.common.exception.LogicException;
-import com.ergoproxy.platform.mapping.HostMapper;
 import com.ergoproxy.platform.mapping.VideoMapper;
 import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
 import com.ergoproxy.platform.model.dto.video.VideoDTO;

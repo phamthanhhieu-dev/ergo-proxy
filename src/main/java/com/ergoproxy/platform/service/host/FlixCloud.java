@@ -7,8 +7,6 @@ import com.ergoproxy.platform.model.dto.host.GetEmbedUrlRequestDTO;
 import com.ergoproxy.platform.model.dto.host.HostDTO;
 import com.ergoproxy.platform.model.dto.host.reanime.ReanimeHostResponseDTO;
 import com.ergoproxy.platform.repository.ReanimeRepository;
-import com.ergoproxy.platform.util.DataUtils;
-import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

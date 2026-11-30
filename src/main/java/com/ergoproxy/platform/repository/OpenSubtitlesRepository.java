@@ -26,7 +26,7 @@ public class OpenSubtitlesRepository {
             .queryParam("query", query)
             .queryParam("type", type)
             .queryParam("full_search", true)
-            .queryParam("query_match", "word");;
+            .queryParam("query_match", "word");
 
         if (year != null) {
             builder.queryParam("year", year);

@@ -9,7 +9,6 @@ public class AttributeDTO {
     private String subtitleId;
     private String language;
     private Integer downloadCount;
-    private Integer newDownloadCount;
     private Boolean hearingImpaired;
     private Boolean hd;
     private Double fps;
@@ -20,13 +19,8 @@ public class AttributeDTO {
     private String uploadDate;
     private Boolean aiTranslated;
     private Integer nbCd;
-    private String slug;
-    private Integer thanks;
     private Boolean machineTranslated;
     private String release;
-    private String comments;
-    private Long legacySubtitleId;
-    private Long legacyUploaderId;
     private UploaderDTO uploader;
     private FeatureDetailDTO featureDetails;
     private String url;

@@ -2,8 +2,6 @@ package com.ergoproxy.platform.service.subtitle;
 
 import com.ergoproxy.platform.common.configuration.properties.OpenSubtitlesProperties;
 import com.ergoproxy.platform.common.constant.Const;
-import com.ergoproxy.platform.model.dto.subtitle.AttributeDTO;
-import com.ergoproxy.platform.model.dto.subtitle.FeatureDetailDTO;
 import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetDetailResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchRequestDTO;
@@ -26,7 +24,7 @@ public class OpenSubtitles implements SubtitleRouter {
     }
 
     @Override
-    public List<SubtitleDTO> search(String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type,Integer page, Integer size) {
+    public List<SubtitleDTO> search(String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type, Integer page, Integer size) {
         OpenSubtitlesGetDetailResponseDTO details = openSubtitlesRepository.getDetails(movieName, year, type);
         Long imdbId = details == null || details.getData() == null ? null :
             details.getData().stream()

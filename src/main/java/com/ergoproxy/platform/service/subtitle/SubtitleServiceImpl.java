@@ -21,7 +21,7 @@ public class SubtitleServiceImpl implements SubtitleService {
     }
 
     @Override
-    public List<?> search(String source, String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type,Integer page, Integer size) {
+    public List<?> search(String source, String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type, Integer page, Integer size) {
         if (!Language.isValid(language)) {
             throw new LogicException("SS_00001", "language.invalid", language);
         }
