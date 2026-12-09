@@ -4,12 +4,13 @@ import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
 import com.ergoproxy.platform.service.video.VideoService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(Const.Path.API + Const.Version.V1 + Const.Path.VIDEO)
@@ -19,7 +20,7 @@ public class VideoController {
     private final VideoService videoService;
 
     @GetMapping(Const.Path.SEARCH)
-    public ResponseEntity<?> search(@RequestParam String source, @RequestParam(required = false) String query,
+    public ResponseEntity<?> search(@RequestParam List<String> source, @RequestParam(required = false) String query,
                                     @RequestParam(required = false) String genre, @RequestParam(required = false) String season,
                                     @RequestParam(required = false) String format, @RequestParam(required = false) String status,
                                     @RequestParam(required = false) String country, @RequestParam(required = false) String audio,
@@ -48,7 +49,7 @@ public class VideoController {
         request.setPage(page);
         request.setSize(size);
         var response = videoService.search(request);
-        return ResponseEntity.ok(new PageImpl<>(response));
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping(Const.Path.DETAIL)

@@ -3,10 +3,12 @@ package com.ergoproxy.platform.model.dto.video;
 import com.ergoproxy.platform.model.dto.PaginationDTO;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 public class SearchRequestDTO extends PaginationDTO {
     private String title;
-    private String source;
+    private List<String> source;
     private String genre;
     private String season;
     private String format;

@@ -40,6 +40,7 @@ public final class Const {
         public static final String JSON = "json";
         public static final String DEFAULT_PAGE_INDEX = "0";
         public static final String DEFAULT_PAGE_SIZE = "20";
+        public static final String TIMEOUT = "timeout";
     }
 
     public static final class Version {
@@ -116,5 +117,13 @@ public final class Const {
         public static final String SPLIT_STR_QUESTION_MARK = "?";
         public static final String SPLIT_STR_OPEN_BRACE = "{";
         public static final String SPLIT_STR_CLOSE_BRACE = "}";
+    }
+
+    public static final class Thread {
+        public static final int CORE_POOL_SIZE = 4;
+        public static final int MAXIMUM_POOL_SIZE = 4;
+        public static final Long KEEP_ALIVE_TIME = 0L;
+        public static final int CAPACITY = 64;
+        public static final String APPLICATION = "application-";
     }
 }
