@@ -1,11 +1,13 @@
 package com.ergoproxy.platform.service.video;
 
 import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
-import org.springframework.http.ResponseEntity;
+import com.ergoproxy.platform.model.dto.video.VideoDTO;
+
+import java.util.List;
 
 public interface VideoService {
 
-    ResponseEntity<?> search(SearchRequestDTO searchRequestDTO);
+    List<VideoDTO> search(SearchRequestDTO searchRequestDTO);
 
-    ResponseEntity<?> detail(String uuid, String movieName, Integer year, String type);
+    VideoDTO detail(String uuid, String movieName, Integer year, String type);
 }

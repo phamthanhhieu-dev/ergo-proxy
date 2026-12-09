@@ -4,6 +4,7 @@ import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
 import com.ergoproxy.platform.service.video.VideoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,13 +48,13 @@ public class VideoController {
         request.setPage(page);
         request.setSize(size);
         var response = videoService.search(request);
-        return response;
+        return ResponseEntity.ok(new PageImpl<>(response));
     }
 
     @GetMapping(Const.Path.DETAIL)
     public ResponseEntity<?> detail(@RequestParam String uuid, @RequestParam String movieName,
                                     @RequestParam(required = false) Integer year, @RequestParam(required = false) String type) throws Exception {
         var response = videoService.detail(uuid, movieName, year, type);
-        return response;
+        return ResponseEntity.ok(response);
     }
 }

@@ -13,8 +13,6 @@ import com.ergoproxy.platform.service.cache.CacheService;
 import com.ergoproxy.platform.util.DataUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.ObjectMapper;
 
@@ -42,7 +40,7 @@ public class VideoServiceImpl implements VideoService {
     }
 
     @Override
-    public ResponseEntity<?> search(SearchRequestDTO searchRequestDTO) {
+    public List<VideoDTO> search(SearchRequestDTO searchRequestDTO) {
         List<VideoDTO> videos = new ArrayList<>();
         //kiem tra truoc xong cache, neu da ton tai thi lay trong cache
         String requestStr = objectMapper.writeValueAsString(searchRequestDTO);
@@ -70,11 +68,11 @@ public class VideoServiceImpl implements VideoService {
             }
             cacheService.hashSet(Const.Source.REDIS, Const.CacheKey.SEARCH_UUIDS, searchKey, videoUUIDs, cacheProperties.getVideoCacheTtl());
         }
-        return ResponseEntity.ok(new PageImpl<>(videos));
+        return videos;
     }
 
     @Override
-    public ResponseEntity<?> detail(String uuid, String movieName, Integer year, String type) {
+    public VideoDTO detail(String uuid, String movieName, Integer year, String type) {
         VideoDTO video;
         if (DataUtils.isNullOrEmpty(uuid)) {
             throw new LogicException("GBUV_000001", "uuid.invalid");
@@ -131,6 +129,6 @@ public class VideoServiceImpl implements VideoService {
                 break;
             }
         }
-        return ResponseEntity.ok().body(video);
+        return video;
     }
 }

@@ -1,9 +1,11 @@
 package com.ergoproxy.platform.service.host;
 
 import com.ergoproxy.platform.model.dto.host.GetEmbedUrlRequestDTO;
-import org.springframework.http.ResponseEntity;
+import com.ergoproxy.platform.model.dto.host.HostDTO;
+
+import java.util.List;
 
 public interface HostService {
 
-    ResponseEntity<?> getEmbedUrl(GetEmbedUrlRequestDTO requestDTO);
+    List<HostDTO> getEmbedUrl(GetEmbedUrlRequestDTO requestDTO);
 }

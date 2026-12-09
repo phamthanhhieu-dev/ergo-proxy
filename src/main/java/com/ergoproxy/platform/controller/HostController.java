@@ -25,6 +25,6 @@ public class HostController {
         requestDTO.setAnilistId(anilistId);
         requestDTO.setEpisode(episode);
         var response = hostService.getEmbedUrl(requestDTO);
-        return response;
+        return ResponseEntity.ok(response);
     }
 }
