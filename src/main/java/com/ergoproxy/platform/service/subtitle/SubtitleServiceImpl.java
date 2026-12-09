@@ -2,6 +2,7 @@ package com.ergoproxy.platform.service.subtitle;
 
 import com.ergoproxy.platform.common.constant.Language;
 import com.ergoproxy.platform.common.exception.LogicException;
+import com.ergoproxy.platform.model.dto.subtitle.DownloadSubtitleResponseDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,5 +28,13 @@ public class SubtitleServiceImpl implements SubtitleService {
         }
         List<?> response = getSource(source).search(movieName, language, seasonNumber, episodeNumber, year, type, page, size);
         return response;
+    }
+
+    @Override
+    public DownloadSubtitleResponseDTO download(String source, Long fileId) {
+        if (fileId == null || fileId <= 0) {
+            throw new LogicException("DS_00001", "subtitle.file.id.invalid");
+        }
+        return getSource(source).download(fileId);
     }
 }

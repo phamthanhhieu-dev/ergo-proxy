@@ -52,6 +52,7 @@ public final class Const {
         public static final String VIDEO = "/video";
         public static final String SUBTITLE = "/subtitle";
         public static final String SEARCH = "/search";
+        public static final String DOWNLOAD = "/download";
         public static final String DETAIL = "/detail";
         public static final String GET_EMBED_URL = "/get-embed-url";
         public static final String GET_EPISODES = "/get-episodes";
