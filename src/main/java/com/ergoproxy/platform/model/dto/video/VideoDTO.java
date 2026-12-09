@@ -1,6 +1,5 @@
 package com.ergoproxy.platform.model.dto.video;
 
-import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
 import lombok.Data;
 
 import java.util.List;

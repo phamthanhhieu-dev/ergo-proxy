@@ -1,4 +1,3 @@
-
 package com.ergoproxy.platform.common.configuration.client;
 
 import com.ergoproxy.platform.common.configuration.logging.HttpLoggingInterceptor;

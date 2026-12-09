@@ -2,6 +2,7 @@ package com.ergoproxy.platform.controller;
 
 import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.common.constant.Language;
+import com.ergoproxy.platform.model.dto.subtitle.DownloadSubtitleResponseDTO;
 import com.ergoproxy.platform.service.subtitle.SubtitleService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -24,5 +25,10 @@ public class SubtitleController {
                           @RequestParam(defaultValue = Const.Common.DEFAULT_PAGE_SIZE) Integer size) throws Exception {
         var response = subtitleService.search(source, movieName, language, seasonNumber, episodeNumber, year, type, page, size);
         return response;
+    }
+
+    @PostMapping(Const.Path.DOWNLOAD + "/{source}/{fileId}")
+    public DownloadSubtitleResponseDTO download(@PathVariable String source, @PathVariable Long fileId) {
+        return subtitleService.download(source, fileId);
     }
 }

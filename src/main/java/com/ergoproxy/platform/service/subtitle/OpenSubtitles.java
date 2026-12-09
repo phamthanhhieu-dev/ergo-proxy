@@ -2,9 +2,10 @@ package com.ergoproxy.platform.service.subtitle;
 
 import com.ergoproxy.platform.common.configuration.properties.OpenSubtitlesProperties;
 import com.ergoproxy.platform.common.constant.Const;
-import com.ergoproxy.platform.model.dto.subtitle.AttributeDTO;
-import com.ergoproxy.platform.model.dto.subtitle.FeatureDetailDTO;
+import com.ergoproxy.platform.model.dto.subtitle.DownloadSubtitleResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
+import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadRequestDTO;
+import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetDetailResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchResponseDTO;
@@ -26,7 +27,7 @@ public class OpenSubtitles implements SubtitleRouter {
     }
 
     @Override
-    public List<SubtitleDTO> search(String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type,Integer page, Integer size) {
+    public List<SubtitleDTO> search(String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type, Integer page, Integer size) {
         OpenSubtitlesGetDetailResponseDTO details = openSubtitlesRepository.getDetails(movieName, year, type);
         Long imdbId = details == null || details.getData() == null ? null :
             details.getData().stream()
@@ -48,5 +49,22 @@ public class OpenSubtitles implements SubtitleRouter {
         OpenSubtitlesSearchResponseDTO openSubtitlesSearchResponseDTO = openSubtitlesRepository.getSubtitles(request);
 
         return openSubtitlesSearchResponseDTO.getData();
+    }
+
+    @Override
+    public DownloadSubtitleResponseDTO download(Long fileId) {
+        OpenSubtitlesDownloadRequestDTO request = new OpenSubtitlesDownloadRequestDTO();
+        request.setFileId(fileId);
+        OpenSubtitlesDownloadResponseDTO response = openSubtitlesRepository.downloadSubtitle(request);
+
+        DownloadSubtitleResponseDTO downloadResponse = new DownloadSubtitleResponseDTO();
+        downloadResponse.setLink(response.getLink());
+        downloadResponse.setFileName(response.getFileName());
+        downloadResponse.setRequests(response.getRequests());
+        downloadResponse.setRemaining(response.getRemaining());
+        downloadResponse.setMessage(response.getMessage());
+        downloadResponse.setResetTime(response.getResetTime());
+        downloadResponse.setResetTimeUtc(response.getResetTimeUtc());
+        return downloadResponse;
     }
 }

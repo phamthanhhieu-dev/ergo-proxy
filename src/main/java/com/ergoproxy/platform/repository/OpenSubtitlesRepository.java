@@ -3,6 +3,8 @@ package com.ergoproxy.platform.repository;
 import com.ergoproxy.platform.common.configuration.client.OpenSubtitlesConfiguration;
 import com.ergoproxy.platform.common.configuration.properties.OpenSubtitlesProperties;
 import com.ergoproxy.platform.common.constant.Const;
+import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadRequestDTO;
+import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetDetailResponseDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchResponseDTO;
@@ -26,7 +28,7 @@ public class OpenSubtitlesRepository {
             .queryParam("query", query)
             .queryParam("type", type)
             .queryParam("full_search", true)
-            .queryParam("query_match", "word");;
+            .queryParam("query_match", "word");
 
         if (year != null) {
             builder.queryParam("year", year);
@@ -141,5 +143,20 @@ public class OpenSubtitlesRepository {
             .header("Accept", "application/json")
             .retrieve()
             .body(OpenSubtitlesSearchResponseDTO.class);
+    }
+
+    public OpenSubtitlesDownloadResponseDTO downloadSubtitle(OpenSubtitlesDownloadRequestDTO request) {
+        var requestSpec = openSubtitlesConfiguration.post()
+            .uri(openSubtitlesProperties.getOpenSubtitlesApiUrl() + Const.Path.API + Const.Version.V1 + Const.Path.DOWNLOAD)
+            .header("Api-Key", openSubtitlesProperties.getApiKey())
+            .header("User-Agent", "ErgoProxy v1.0")
+            .header("Accept", "application/json");
+        if (openSubtitlesProperties.getConfiguredToken() != null && !openSubtitlesProperties.getConfiguredToken().isBlank()) {
+            requestSpec.header("Authorization", "Bearer " + openSubtitlesProperties.getConfiguredToken());
+        }
+        return requestSpec
+            .body(request)
+            .retrieve()
+            .body(OpenSubtitlesDownloadResponseDTO.class);
     }
 }

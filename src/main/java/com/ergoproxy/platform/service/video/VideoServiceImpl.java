@@ -3,8 +3,6 @@ package com.ergoproxy.platform.service.video;
 import com.ergoproxy.platform.common.configuration.properties.CacheProperties;
 import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.common.exception.LogicException;
-import com.ergoproxy.platform.mapping.SubtitleMapper;
-import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesAttributeDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesFeatureDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetDetailResponseDTO;
@@ -97,8 +95,8 @@ public class VideoServiceImpl implements VideoService {
                 throw new LogicException("GBUV_000003", "video.with.movie.name.is.null.or.empty", movieName);
             }
             video = videos.stream().filter(videoDTO -> videoDTO.getTitle().getEnglish().equals(movieName)
-                || videoDTO.getTitle().getRomaji().equals(movieName)
-                || videoDTO.getTitle().getNativeTitle().equals(movieName))
+                    || videoDTO.getTitle().getRomaji().equals(movieName)
+                    || videoDTO.getTitle().getNativeTitle().equals(movieName))
                 .findFirst().orElse(null);
             if (video == null) {
                 throw new LogicException("GBUV_000004", "video.with.movie.name.is.null.or.empty", movieName);

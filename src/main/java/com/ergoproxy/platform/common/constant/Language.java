@@ -8,9 +8,10 @@ public class Language {
     public static final String VIETNAM = "vi";
     public static final String ENGLISH = "en";
 
+    private Language() {
+    }
+
     public static boolean isValid(String language) {
         return Arrays.asList(ULocale.getISOLanguages()).contains(language);
-    }
-    private Language() {
     }
 }
