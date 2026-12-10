@@ -19,7 +19,7 @@ public class HostController {
 
     @GetMapping(Const.Path.GET_EMBED_URL + "/{source}/{anilistId}/{episode}")
     public ResponseEntity<?> getEmbedUrl(@PathVariable String source, @PathVariable Long anilistId,
-                                         @PathVariable Integer episode) throws Exception {
+                                         @PathVariable Integer episode) {
         GetEmbedUrlRequestDTO requestDTO = new GetEmbedUrlRequestDTO();
         requestDTO.setSource(source);
         requestDTO.setAnilistId(anilistId);

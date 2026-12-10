@@ -1,14 +1,15 @@
 package com.ergoproxy.platform.service.video;
 
-import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
-import com.ergoproxy.platform.model.dto.video.SearchResponseDTO;
+import com.ergoproxy.platform.model.dto.video.DetailVideoRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoResponseDTO;
 import com.ergoproxy.platform.model.dto.video.VideoDTO;
 
 import java.util.List;
 
 public interface VideoService {
 
-    List<SearchResponseDTO> search(SearchRequestDTO searchRequestDTO);
+    List<SearchVideoResponseDTO> search(SearchVideoRequestDTO searchVideoRequestDTO);
 
-    VideoDTO detail(String uuid, String movieName, Integer year, String type);
+    VideoDTO detail(DetailVideoRequestDTO requestDTO);
 }

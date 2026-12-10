@@ -31,8 +31,8 @@ public class ReanimeRepository {
         if (request.getQ() != null && !request.getQ().isBlank()) {
             builder.queryParam("q", request.getQ());
         }
-        if (request.getGenre() != null) {
-            builder.queryParam("genre", request.getGenre());
+        if (request.getGenre() != null && !request.getGenre().isEmpty()) {
+            builder.queryParam("genre", String.join(",", request.getGenre()));
         }
         if (request.getSeason() != null) {
             builder.queryParam("season", request.getSeason());
@@ -58,8 +58,8 @@ public class ReanimeRepository {
         if (request.getSort() != null) {
             builder.queryParam("sort", request.getSort());
         }
-        if (request.getTag() != null) {
-            builder.queryParam("tag", request.getTag());
+        if (request.getTag() != null && !request.getTag().isEmpty()) {
+            builder.queryParam("tag", String.join(",", request.getTag()));
         }
         if (request.getCharacter() != null) {
             builder.queryParam("character", request.getCharacter());

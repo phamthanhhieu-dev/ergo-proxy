@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Data
-public class SearchResponseDTO {
+public class SearchVideoResponseDTO {
     public static final String STATUS_SUCCESS = "SUCCESS";
     public static final String STATUS_EMPTY = "EMPTY";
     public static final String STATUS_FAILED = "FAILED";

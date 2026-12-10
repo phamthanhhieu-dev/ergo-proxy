@@ -6,10 +6,10 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class SearchRequestDTO extends PaginationDTO {
+public class SearchVideoRequestDTO extends PaginationDTO {
     private String title;
     private List<String> source;
-    private String genre;
+    private List<String> genre;
     private String season;
     private String format;
     private String status;
@@ -18,7 +18,7 @@ public class SearchRequestDTO extends PaginationDTO {
     private String rating;
     private Integer year;
     private String sort;
-    private String tag;
+    private List<String> tag;
     private String character;
     private String staff;
     private String studio;

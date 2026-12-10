@@ -3,7 +3,9 @@ package com.ergoproxy.platform.service.subtitle;
 import com.ergoproxy.platform.common.constant.Language;
 import com.ergoproxy.platform.common.exception.LogicException;
 import com.ergoproxy.platform.model.dto.subtitle.DownloadSubtitleResponseDTO;
+import com.ergoproxy.platform.model.dto.subtitle.SearchSubtitleRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
+import com.ergoproxy.platform.util.DataUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,11 +25,23 @@ public class SubtitleServiceImpl implements SubtitleService {
     }
 
     @Override
-    public List<SubtitleDTO> search(String source, String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type, Integer page, Integer size) {
+    public List<SubtitleDTO> search(SearchSubtitleRequestDTO requestDTO) {
+        if (requestDTO == null) {
+            throw new LogicException("SS_00001_1", "request.invalid");
+        }
+        String language = requestDTO.getLanguage();
         if (!Language.isValid(language)) {
             throw new LogicException("SS_00001", "language.invalid", language);
         }
-        List<SubtitleDTO> response = getSource(source).search(movieName, language, seasonNumber, episodeNumber, year, type, page, size);
+        String source = requestDTO.getSource();
+        if (DataUtils.isNullOrEmpty(source)) {
+            throw new LogicException("SS_00002", "source.invalid");
+        }
+        String movieName = requestDTO.getMovieName();
+        if (DataUtils.isNullOrEmpty(movieName)) {
+            throw new LogicException("SS_00003", "movie.name.invalid");
+        }
+        List<SubtitleDTO> response = getSource(source).search(requestDTO);
         return response;
     }
 

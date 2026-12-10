@@ -2,7 +2,9 @@ package com.ergoproxy.platform.service.subtitle;
 
 import com.ergoproxy.platform.common.configuration.properties.OpenSubtitlesProperties;
 import com.ergoproxy.platform.common.constant.Const;
+import com.ergoproxy.platform.common.exception.LogicException;
 import com.ergoproxy.platform.model.dto.subtitle.DownloadSubtitleResponseDTO;
+import com.ergoproxy.platform.model.dto.subtitle.SearchSubtitleRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.SubtitleDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesDownloadResponseDTO;
@@ -10,7 +12,9 @@ import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetD
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchRequestDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesSearchResponseDTO;
 import com.ergoproxy.platform.repository.OpenSubtitlesRepository;
+import com.ergoproxy.platform.util.DataUtils;
 import lombok.RequiredArgsConstructor;
+import org.apache.coyote.BadRequestException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,7 +31,10 @@ public class OpenSubtitles implements SubtitleRouter {
     }
 
     @Override
-    public List<SubtitleDTO> search(String movieName, String language, Integer seasonNumber, Integer episodeNumber, Integer year, String type, Integer page, Integer size) {
+    public List<SubtitleDTO> search(SearchSubtitleRequestDTO requestDTO) {
+        String movieName = requestDTO.getMovieName();
+        Integer year = requestDTO.getYear();
+        String type = requestDTO.getType();
         OpenSubtitlesGetDetailResponseDTO details = openSubtitlesRepository.getDetails(movieName, year, type);
         Long imdbId = details == null || details.getData() == null ? null :
             details.getData().stream()
@@ -39,10 +46,14 @@ public class OpenSubtitles implements SubtitleRouter {
 
         OpenSubtitlesSearchRequestDTO request = new OpenSubtitlesSearchRequestDTO();
         request.setQuery(imdbId == null ? movieName : null);
+        String language = requestDTO.getLanguage();
         request.setLanguages(language);
+        Integer seasonNumber = requestDTO.getSeasonNumber();
         request.setSeasonNumber(seasonNumber);
+        Integer episodeNumber = requestDTO.getEpisodeNumber();
         request.setEpisodeNumber(episodeNumber);
         request.setYear(year);
+        Integer page = requestDTO.getPage();
         request.setPage(page);
         request.setImdbId(imdbId == null ? null : Math.toIntExact(imdbId));
 

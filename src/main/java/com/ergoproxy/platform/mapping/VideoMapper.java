@@ -1,6 +1,6 @@
 package com.ergoproxy.platform.mapping;
 
-import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoRequestDTO;
 import com.ergoproxy.platform.model.dto.video.VideoDTO;
 import com.ergoproxy.platform.model.dto.video.reanime.ReanimeDTO;
 import com.ergoproxy.platform.model.dto.video.reanime.ReanimeSearchRequestDTO;
@@ -18,5 +18,5 @@ public interface VideoMapper {
     @Mapping(source = "title", target = "q")
     @Mapping(source = "size", target = "limit")
     @Mapping(target = "offset", expression = "java(source.getPage() * source.getSize())")
-    ReanimeSearchRequestDTO searchRequestToReanimeSearchRequest(SearchRequestDTO source);
+    ReanimeSearchRequestDTO searchRequestToReanimeSearchRequest(SearchVideoRequestDTO source);
 }

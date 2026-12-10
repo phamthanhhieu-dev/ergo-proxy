@@ -7,8 +7,9 @@ import com.ergoproxy.platform.common.exception.LogicException;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesAttributeDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesFeatureDTO;
 import com.ergoproxy.platform.model.dto.subtitle.opensubtitles.OpenSubtitlesGetDetailResponseDTO;
-import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
-import com.ergoproxy.platform.model.dto.video.SearchResponseDTO;
+import com.ergoproxy.platform.model.dto.video.DetailVideoRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoResponseDTO;
 import com.ergoproxy.platform.model.dto.video.VideoDTO;
 import com.ergoproxy.platform.repository.OpenSubtitlesRepository;
 import com.ergoproxy.platform.service.cache.CacheService;
@@ -47,28 +48,28 @@ public class VideoServiceImpl implements VideoService {
     }
 
     @Override
-    public List<SearchResponseDTO> search(SearchRequestDTO searchRequestDTO) {
-        if (searchRequestDTO == null) {
+    public List<SearchVideoResponseDTO> search(SearchVideoRequestDTO searchVideoRequestDTO) {
+        if (searchVideoRequestDTO == null) {
             throw new LogicException("SV_00001", "request.video.search");
         }
-        List<String> sources = searchRequestDTO.getSource();
+        List<String> sources = searchVideoRequestDTO.getSource();
         if (DataUtils.isNullOrEmpty(sources)) {
             throw new LogicException("SV_00001_2", "invalid.source");
         }
-        List<SearchResponseDTO> responses = new ArrayList<>();
+        List<SearchVideoResponseDTO> responses = new ArrayList<>();
         if (sources.size() == 1) {
-            SearchResponseDTO response = searchWithSource(searchRequestDTO);
+            SearchVideoResponseDTO response = searchWithSource(searchVideoRequestDTO);
             responses.add(response);
         } else {
-            responses = searchWithBatchSource(searchRequestDTO);
+            responses = searchWithBatchSource(searchVideoRequestDTO);
         }
         return responses;
     }
 
-    private List<SearchResponseDTO> searchWithBatchSource(SearchRequestDTO searchRequestDTO) {
-        List<String> sources = searchRequestDTO.getSource().stream().distinct().toList();
+    private List<SearchVideoResponseDTO> searchWithBatchSource(SearchVideoRequestDTO searchVideoRequestDTO) {
+        List<String> sources = searchVideoRequestDTO.getSource().stream().distinct().toList();
         long timeoutMillis = reanimeProperties.getConnectTimeout().plus(reanimeProperties.getReadTimeout()).plusSeconds(2).toMillis();
-        List<CompletableFuture<SearchResponseDTO>> searches = new ArrayList<>();
+        List<CompletableFuture<SearchVideoResponseDTO>> searches = new ArrayList<>();
 
         for (String source : sources) {
             VideoRouter router;
@@ -76,59 +77,59 @@ public class VideoServiceImpl implements VideoService {
                 router = getSource(source);
             } catch (LogicException exception) {
                 log.warn("Unsupported video search source {}", source, exception);
-                SearchResponseDTO response = new SearchResponseDTO();
+                SearchVideoResponseDTO response = new SearchVideoResponseDTO();
                 response.setSource(source);
                 response.setVideos(List.of());
-                response.setStatus(SearchResponseDTO.STATUS_FAILED);
+                response.setStatus(SearchVideoResponseDTO.STATUS_FAILED);
                 searches.add(CompletableFuture.completedFuture(response));
                 continue;
             }
 
-            SearchRequestDTO sourceRequest = new SearchRequestDTO();
+            SearchVideoRequestDTO sourceRequest = new SearchVideoRequestDTO();
             sourceRequest.setSource(List.of(source));
-            sourceRequest.setTitle(searchRequestDTO.getTitle());
-            sourceRequest.setGenre(searchRequestDTO.getGenre());
-            sourceRequest.setSeason(searchRequestDTO.getSeason());
-            sourceRequest.setFormat(searchRequestDTO.getFormat());
-            sourceRequest.setStatus(searchRequestDTO.getStatus());
-            sourceRequest.setCountry(searchRequestDTO.getCountry());
-            sourceRequest.setAudio(searchRequestDTO.getAudio());
-            sourceRequest.setRating(searchRequestDTO.getRating());
-            sourceRequest.setYear(searchRequestDTO.getYear());
-            sourceRequest.setSort(searchRequestDTO.getSort());
-            sourceRequest.setTag(searchRequestDTO.getTag());
-            sourceRequest.setCharacter(searchRequestDTO.getCharacter());
-            sourceRequest.setStaff(searchRequestDTO.getStaff());
-            sourceRequest.setStudio(searchRequestDTO.getStudio());
-            sourceRequest.setPage(searchRequestDTO.getPage());
-            sourceRequest.setSize(searchRequestDTO.getSize());
+            sourceRequest.setTitle(searchVideoRequestDTO.getTitle());
+            sourceRequest.setGenre(searchVideoRequestDTO.getGenre());
+            sourceRequest.setSeason(searchVideoRequestDTO.getSeason());
+            sourceRequest.setFormat(searchVideoRequestDTO.getFormat());
+            sourceRequest.setStatus(searchVideoRequestDTO.getStatus());
+            sourceRequest.setCountry(searchVideoRequestDTO.getCountry());
+            sourceRequest.setAudio(searchVideoRequestDTO.getAudio());
+            sourceRequest.setRating(searchVideoRequestDTO.getRating());
+            sourceRequest.setYear(searchVideoRequestDTO.getYear());
+            sourceRequest.setSort(searchVideoRequestDTO.getSort());
+            sourceRequest.setTag(searchVideoRequestDTO.getTag());
+            sourceRequest.setCharacter(searchVideoRequestDTO.getCharacter());
+            sourceRequest.setStaff(searchVideoRequestDTO.getStaff());
+            sourceRequest.setStudio(searchVideoRequestDTO.getStudio());
+            sourceRequest.setPage(searchVideoRequestDTO.getPage());
+            sourceRequest.setSize(searchVideoRequestDTO.getSize());
             try {
-                CompletableFuture<SearchResponseDTO> search = CompletableFuture
+                CompletableFuture<SearchVideoResponseDTO> search = CompletableFuture
                     .supplyAsync(() -> searchWithSource(router, source, sourceRequest), executor)
                     .orTimeout(timeoutMillis, TimeUnit.MILLISECONDS)
                     .exceptionally(exception -> {
                         if (isTimeout(exception)) {
                             log.warn("Video search timed out for source {} [SV_00002] after {} ms", source, timeoutMillis, exception);
-                            SearchResponseDTO response = new SearchResponseDTO();
+                            SearchVideoResponseDTO response = new SearchVideoResponseDTO();
                             response.setSource(source);
                             response.setVideos(List.of());
-                            response.setStatus(SearchResponseDTO.STATUS_TIMEOUT);
+                            response.setStatus(SearchVideoResponseDTO.STATUS_TIMEOUT);
                             return response;
                         }
                         log.warn("Video search failed for source {} [SV_00003]", source, exception);
-                        SearchResponseDTO response = new SearchResponseDTO();
+                        SearchVideoResponseDTO response = new SearchVideoResponseDTO();
                         response.setSource(source);
                         response.setVideos(List.of());
-                        response.setStatus(SearchResponseDTO.STATUS_FAILED);
+                        response.setStatus(SearchVideoResponseDTO.STATUS_FAILED);
                         return response;
                     });
                 searches.add(search);
             } catch (RejectedExecutionException exception) {
                 log.warn("Video search could not be queued for source {} [SV_00004]", source, exception);
-                SearchResponseDTO response = new SearchResponseDTO();
+                SearchVideoResponseDTO response = new SearchVideoResponseDTO();
                 response.setSource(source);
                 response.setVideos(List.of());
-                response.setStatus(SearchResponseDTO.STATUS_FAILED);
+                response.setStatus(SearchVideoResponseDTO.STATUS_FAILED);
                 searches.add(CompletableFuture.completedFuture(response));
             }
         }
@@ -136,8 +137,8 @@ public class VideoServiceImpl implements VideoService {
         return searches.stream().map(CompletableFuture::join).toList();
     }
 
-    private SearchResponseDTO searchWithSource(SearchRequestDTO searchRequestDTO) {
-        List<String> sources = searchRequestDTO.getSource();
+    private SearchVideoResponseDTO searchWithSource(SearchVideoRequestDTO searchVideoRequestDTO) {
+        List<String> sources = searchVideoRequestDTO.getSource();
         if (DataUtils.isNullOrEmpty(sources)) {
             throw new LogicException("SWSS_00001", "invalid.source");
         }
@@ -145,10 +146,10 @@ public class VideoServiceImpl implements VideoService {
             throw new LogicException("SWSS_00002", "invalid.source");
         }
         String source = sources.getFirst();
-        return searchWithSource(getSource(source), source, searchRequestDTO);
+        return searchWithSource(getSource(source), source, searchVideoRequestDTO);
     }
 
-    private SearchResponseDTO searchWithSource(VideoRouter router, String source, SearchRequestDTO request) {
+    private SearchVideoResponseDTO searchWithSource(VideoRouter router, String source, SearchVideoRequestDTO request) {
         try {
             String requestStr = objectMapper.writeValueAsString(request);
             String cacheIdentity = source + Const.Formatter.SPLIT_STR_COLON + requestStr;
@@ -179,25 +180,25 @@ public class VideoServiceImpl implements VideoService {
                 }
                 cacheService.hashSet(Const.Source.REDIS, Const.CacheKey.SEARCH_UUIDS, searchKey, videoUUIDs, cacheProperties.getVideoCacheTtl());
             }
-            SearchResponseDTO response = new SearchResponseDTO();
+            SearchVideoResponseDTO response = new SearchVideoResponseDTO();
             response.setSource(source);
             response.setVideos(videos);
-            response.setStatus(DataUtils.isNullOrEmpty(videos) ? SearchResponseDTO.STATUS_EMPTY : SearchResponseDTO.STATUS_SUCCESS);
+            response.setStatus(DataUtils.isNullOrEmpty(videos) ? SearchVideoResponseDTO.STATUS_EMPTY : SearchVideoResponseDTO.STATUS_SUCCESS);
             return response;
         } catch (Exception exception) {
             if (isTimeout(exception)) {
                 log.warn("Video source request timed out for {} [SV_00005]", source, exception);
-                SearchResponseDTO response = new SearchResponseDTO();
+                SearchVideoResponseDTO response = new SearchVideoResponseDTO();
                 response.setSource(source);
                 response.setVideos(List.of());
-                response.setStatus(SearchResponseDTO.STATUS_TIMEOUT);
+                response.setStatus(SearchVideoResponseDTO.STATUS_TIMEOUT);
                 return response;
             }
             log.warn("Video source request failed for {} [SV_00006]", source, exception);
-            SearchResponseDTO response = new SearchResponseDTO();
+            SearchVideoResponseDTO response = new SearchVideoResponseDTO();
             response.setSource(source);
             response.setVideos(List.of());
-            response.setStatus(SearchResponseDTO.STATUS_FAILED);
+            response.setStatus(SearchVideoResponseDTO.STATUS_FAILED);
             return response;
         }
     }
@@ -214,22 +215,28 @@ public class VideoServiceImpl implements VideoService {
     }
 
     @Override
-    public VideoDTO detail(String uuid, String movieName, Integer year, String type) {
-        VideoDTO video;
+    public VideoDTO detail(DetailVideoRequestDTO requestDTO) {
+        if (requestDTO == null) {
+            throw new LogicException("GBUV_000001_1", "request.invalid");
+        }
+        String uuid = requestDTO.getUuid();
         if (DataUtils.isNullOrEmpty(uuid)) {
             throw new LogicException("GBUV_000001", "uuid.invalid");
         }
+        String movieName = requestDTO.getMovieName();
         if (DataUtils.isNullOrEmpty(movieName)) {
             throw new LogicException("GBUV_000002", "movie.name.invalid");
         }
-        video = cacheService.hashGet(Const.Source.REDIS, Const.CacheKey.VIDEO_DATA, Const.CacheField.VIDEO + uuid, VideoDTO.class);
+        String type = requestDTO.getType();
+        Integer year = requestDTO.getYear();
+        VideoDTO video = cacheService.hashGet(Const.Source.REDIS, Const.CacheKey.VIDEO_DATA, Const.CacheField.VIDEO + uuid, VideoDTO.class);
         if (video == null) {
-            SearchRequestDTO searchRequestDTO = new SearchRequestDTO();
-            searchRequestDTO.setSource(List.of(Const.Source.REANIME));
-            searchRequestDTO.setTitle(movieName);
-            searchRequestDTO.setPage(1);
-            searchRequestDTO.setSize(20);
-            search(searchRequestDTO);
+            SearchVideoRequestDTO searchVideoRequestDTO = new SearchVideoRequestDTO();
+            searchVideoRequestDTO.setSource(List.of(Const.Source.REANIME));
+            searchVideoRequestDTO.setTitle(movieName);
+            searchVideoRequestDTO.setPage(1);
+            searchVideoRequestDTO.setSize(20);
+            search(searchVideoRequestDTO);
             List<VideoDTO> videos = cacheService.hashValues(Const.Source.REDIS, Const.CacheKey.VIDEO_DATA, VideoDTO.class);
             if (DataUtils.isNullOrEmpty(videos)) {
                 throw new LogicException("GBUV_000003", "video.with.movie.name.is.null.or.empty", movieName);

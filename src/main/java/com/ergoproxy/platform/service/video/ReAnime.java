@@ -4,7 +4,7 @@ import com.ergoproxy.platform.common.configuration.properties.ReanimeProperties;
 import com.ergoproxy.platform.common.constant.Const;
 import com.ergoproxy.platform.common.exception.LogicException;
 import com.ergoproxy.platform.mapping.VideoMapper;
-import com.ergoproxy.platform.model.dto.video.SearchRequestDTO;
+import com.ergoproxy.platform.model.dto.video.SearchVideoRequestDTO;
 import com.ergoproxy.platform.model.dto.video.VideoDTO;
 import com.ergoproxy.platform.model.dto.video.reanime.ReanimeSearchRequestDTO;
 import com.ergoproxy.platform.model.dto.video.reanime.ReanimeSearchResponseDTO;
@@ -28,11 +28,11 @@ public class ReAnime implements VideoRouter {
     }
 
     @Override
-    public List<VideoDTO> search(SearchRequestDTO searchRequestDTO) {
-        if (searchRequestDTO == null) {
+    public List<VideoDTO> search(SearchVideoRequestDTO searchVideoRequestDTO) {
+        if (searchVideoRequestDTO == null) {
             throw new LogicException("VQRA_00001", "search.query.invalid");
         }
-        ReanimeSearchRequestDTO reanimeSearchRequestDTO = videoMapper.searchRequestToReanimeSearchRequest(searchRequestDTO);
+        ReanimeSearchRequestDTO reanimeSearchRequestDTO = videoMapper.searchRequestToReanimeSearchRequest(searchVideoRequestDTO);
         ReanimeSearchResponseDTO reanimeSearchResponseDTO = reanimeRepository.search(reanimeSearchRequestDTO);
         List<VideoDTO> listVideoDTO = videoMapper.reanimeToVideoList(reanimeSearchResponseDTO.getResults());
         listVideoDTO.forEach(videoDTO -> videoDTO.setSource(getSource()));
