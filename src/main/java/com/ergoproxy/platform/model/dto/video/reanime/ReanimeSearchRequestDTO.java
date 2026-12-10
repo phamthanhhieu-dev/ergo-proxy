@@ -3,11 +3,13 @@ package com.ergoproxy.platform.model.dto.video.reanime;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 public class ReanimeSearchRequestDTO {
     private String q; //q = title movie
-    private String genre;
+    private List<String> genre;
     private String season;
     private String format;
     private String status;
@@ -16,7 +18,7 @@ public class ReanimeSearchRequestDTO {
     private String rating;
     private Integer year;
     private String sort;
-    private String tag;
+    private List<String> tag;
     private String character;
     private String staff;
     private String studio;

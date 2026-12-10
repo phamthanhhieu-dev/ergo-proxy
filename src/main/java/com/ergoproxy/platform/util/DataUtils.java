@@ -44,6 +44,11 @@ public final class DataUtils {
         return response;
     }
 
+    public static boolean isNullOrNegativeOrZero(Number value) {
+        boolean response = value == null || value.doubleValue() < 0 || value.doubleValue() == 0;
+        return response;
+    }
+
     public static boolean isPositive(Number value) {
         boolean response = value != null && value.doubleValue() > 0;
         return response;
