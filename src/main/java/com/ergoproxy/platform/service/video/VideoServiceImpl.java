@@ -56,7 +56,7 @@ public class VideoServiceImpl implements VideoService {
             throw new LogicException("SV_00001_2", "invalid.source");
         }
         List<SearchResponseDTO> responses = new ArrayList<>();
-        if (sources.size() != 1) {
+        if (sources.size() == 1) {
             SearchResponseDTO response = searchWithSource(searchRequestDTO);
             responses.add(response);
         } else {
